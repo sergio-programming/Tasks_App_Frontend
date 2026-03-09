@@ -1,0 +1,93 @@
+<div class="min-h-screen bg-[#0f111a] flex items-center justify-center p-4">
+    <div class="bg-[#161b22] w-full max-w-lg rounded-2xl shadow-2xl border border-gray-800 p-8">
+        
+        <header class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white tracking-tight">
+                {{ taskToEdit() ? 'Actualizar' : 'Crear' }} Tarea
+            </h2>
+            <p class="text-gray-400 mt-2">Gestiona tus actividades diarias con precisión</p>
+        </header>
+
+        <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Título de la Tarea</label>
+                <input type="text" formControlName="title"
+                    class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] focus:border-transparent transition-all outline-none"
+                    placeholder="Ej. Revisar reportes mensuales">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Descripción Detallada</label>
+                <textarea formControlName="description" rows="3"
+                    class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none transition-all resize-none"
+                    placeholder="Describe los pasos a seguir..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Prioridad</label>
+                    <select formControlName="priority"
+                        class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none cursor-pointer appearance-none">
+                        @for (priority of PriorityOptions; track priority.value) {
+                            <option [value]="priority.value">{{ priority.label }}</option>
+                        }
+                    </select>
+                </div>
+
+                @if (taskToEdit()) {
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Estado Actual</label>
+                        <select formControlName="status"
+                            class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none cursor-pointer appearance-none">
+                            @for (status of StatusOptions; track status.value) {
+                                <option [value]="status.value">{{ status.label }}</option>
+                            }
+                        </select>
+                    </div>
+                }
+            </div>
+
+            @if (taskToEdit() && taskForm.get('status')?.value === 'completed') {
+                <div class="p-4 bg-green-500/10 border border-green-500/50 rounded-xl animate-fade-in">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-double text-green-400"></i>
+                        <span class="text-green-400 font-bold text-sm">Tarea Finalizada</span>
+                    </div>
+                    <div class="mt-2 ml-7">
+                        <p class="text-gray-300 text-sm">
+                            Completada el: <b class="text-white">{{ taskForm.get('completedAt')?.value | date:'fullDate' }}</b>
+                        </p>
+                        @if (taskToEdit()?.daysToComplete !== undefined) {
+                            <p class="text-gray-500 text-xs mt-1 italic">
+                                Tiempo total de resolución: {{ taskToEdit()?.daysToComplete }} días.
+                            </p>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (message().text) {
+                <div [class]="message().type === 'success' ? 'bg-green-500/10 text-green-400 border-green-500/50' : 'bg-red-500/10 text-red-400 border-red-500/50'"
+                     class="p-4 rounded-xl border text-sm text-center font-medium animate-pulse">
+                    {{ message().text }}
+                </div>
+            }
+
+            <div class="flex flex-col gap-3 pt-2">
+                <button type="submit" [disabled]="isLoading()"
+                    class="w-full py-4 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold rounded-xl cursor-pointer transition-all active:scale-95 disabled:opacity-50 flex justify-center items-center shadow-lg shadow-[#6366f1]/20">
+                    @if (isLoading()) {
+                        <div class="w-5 h-5 border-2 border-t-transparent border-white rounded-full animate-spin mr-2"></div>
+                    }
+                    {{ taskToEdit() ? 'Guardar Cambios' : 'Publicar Tarea' }}
+                </button>
+                
+                <button type="button" (click)="onCancel()"
+                    class="w-full py-4 bg-transparent border border-gray-700 text-gray-400 font-medium rounded-xl cursor-pointer hover:bg-gray-800 hover:text-white transition-all">
+                    Regresar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

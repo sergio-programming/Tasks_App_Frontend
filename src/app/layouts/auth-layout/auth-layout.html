@@ -1,0 +1,26 @@
+<div class="flex flex-col min-h-screen items-center py-12 bg-gray-50">
+
+    <div>
+        <button
+            (click)="onChangeMode()"
+            class="mb-4 px-8 py-2 bg-blue-400 text-white  border rounded-lg
+                   cursor-pointer hover:bg-blue-600 transition"
+        >
+            @if (isLoginMode()) {
+                Registrarse
+            } @else {
+                Iniciar Sesión
+            }            
+        </button>
+    </div>
+    
+
+    @if (isLoginMode()) {
+
+        <app-login-form />
+
+    } @else {
+        <app-register-form />
+    }
+
+</div>

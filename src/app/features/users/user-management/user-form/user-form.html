@@ -1,0 +1,68 @@
+<div class="min-h-screen bg-[#0f111a] flex items-center justify-center p-4">
+    <div class="bg-[#161b22] w-full max-w-lg rounded-2xl shadow-2xl border border-gray-800 p-8">
+        
+        <header class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white">
+                {{ userToEdit() ? 'Actualizar' : 'Crear' }} Usuario
+            </h2>
+            <p class="text-gray-400 mt-2">Gestiona los accesos a la plataforma</p>
+        </header>
+
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Nombre Completo</label>
+                <input type="text" formControlName="fullName"
+                    class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] focus:border-transparent transition-all outline-none"
+                    placeholder="Ej. Juan Pérez">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Correo Electrónico</label>
+                <input type="email" formControlName="email"
+                    class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none transition-all"
+                    placeholder="tu@email.com">
+            </div>
+
+            @if (!userToEdit()) {
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Contraseña</label>
+                    <input type="password" formControlName="password"
+                        class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none transition-all">
+                </div>
+            }
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Rol del Sistema</label>
+                <select formControlName="role"
+                    class="w-full bg-[#0f111a] border border-gray-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-[#6366f1] outline-none appearance-none cursor-pointer">
+                    <option value="">-- Seleccione un rol --</option>
+                    @for (role of roleOptions; track role.value) {
+                        <option [value]="role.value">{{ role.label }}</option>
+                    }
+                </select>
+            </div>
+
+            @if (message().text) {
+                <div [class]="message().type === 'success' ? 'bg-green-500/10 text-green-400 border-green-500/50' : 'bg-red-500/10 text-red-400 border-red-500/50'"
+                     class="p-3 rounded-lg border text-sm text-center font-medium">
+                    {{ message().text }}
+                </div>
+            }
+
+            <div class="flex flex-col gap-3 pt-4">
+                <button type="submit" [disabled]="isLoading()"
+                    class="w-full py-4 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold rounded-xl cursor-pointer transition-all active:scale-95 disabled:opacity-50 flex justify-center items-center">
+                    @if (isLoading()) {
+                        <div class="w-5 h-5 border-2 border-t-transparent border-white rounded-full animate-spin mr-2"></div>
+                    }
+                    {{ userToEdit() ? 'Guardar Cambios' : 'Crear Usuario' }}
+                </button>
+                
+                <button type="button" (click)="onCancel()"
+                    class="w-full py-4 bg-transparent border border-gray-700 text-gray-300 font-medium rounded-xl cursor-pointer hover:bg-gray-800 transition-all">
+                    Regresar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

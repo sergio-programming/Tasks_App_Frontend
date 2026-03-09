@@ -1,0 +1,89 @@
+<div class="w-full px-4 py-6 bg-[#0f111a] min-h-screen"> <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+            <h2 class="text-2xl font-bold text-white tracking-tight">Gestión de Tareas</h2>
+            <button
+                type="button"
+                (click)="onRedirectCreateTaskForm()"
+                class="px-8 py-3 bg-[#6366f1] text-white font-bold rounded-xl
+                       cursor-pointer hover:bg-[#4f46e5] active:scale-95 transition-all shadow-lg"
+            >
+                <i class="fas fa-tasks mr-2"></i> Crear Tarea
+            </button>
+        </div>
+
+        @if (notificationMessage()) {
+            <div class="mb-6 p-4 bg-red-500/10 border border-red-500/50 text-red-400 rounded-xl text-center font-medium animate-pulse">
+                {{ notificationMessage() }}
+            </div>
+        }
+
+        @if (isLoading()) {
+            <div class="flex flex-col items-center justify-center py-20 text-[#6366f1]">
+                <div class="w-12 h-12 border-4 border-t-transparent border-[#6366f1] rounded-full animate-spin mb-4"></div>
+                <p class="font-medium">Procesando información...</p>
+            </div>
+        } @else {
+            <div class="overflow-x-auto rounded-2xl border border-gray-800 shadow-2xl bg-[#161b22]">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#1c2128] text-gray-300 uppercase text-xs font-bold tracking-wider">
+                            <th class="px-6 py-4 border-b border-gray-800">#</th>
+                            <th class="px-6 py-4 border-b border-gray-800">Titulo</th>
+                            <th class="px-6 py-4 border-b border-gray-800">Status</th>
+                            <th class="px-6 py-4 border-b border-gray-800">Prioridad</th>
+                            <th class="px-6 py-4 border-b border-gray-800 text-center">Fecha_Completado</th>
+                            <th class="px-6 py-4 border-b border-gray-800 text-center">Tiempo_Para_Completar</th>
+                            <th class="px-6 py-4 border-b border-gray-800 text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-400 divide-y divide-gray-800">
+                        @for (task of tasks; track task._id; let i = $index) {
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap">{{ i + 1 }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">{{ task.title }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span [class]="getStatusBadgeClass(task.status)">
+                                        {{ task.status }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">{{ task.priority }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if (task.completedAt) {
+                                        {{ formatDateOnly(task.completedAt) }}
+                                    } @else {
+                                        N/A
+                                    }
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    @if (task.daysToComplete !== null && task.daysToComplete !== undefined) {
+                                        {{ task.daysToComplete }}
+                                    } @else {
+                                        N/A
+                                    }
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center gap-3">
+                                        <button
+                                            (click)="onRedirectUpdateTaskForm(task)"
+                                            class="p-2 text-blue-400 hover:bg-blue-400/20 rounded-lg transition-colors cursor-pointer"
+                                            title="Actualizar"
+                                        >
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button
+                                            (click)="onDeleteTask(task._id)"
+                                            class="p-2 text-red-400 hover:bg-green-400/20 rounded-lg transition-colors cursor-pointer"
+                                            title="Eliminar"
+                                        >
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
