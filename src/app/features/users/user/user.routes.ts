@@ -6,7 +6,8 @@ import { UserDashboard } from './user-dashboard/user-dashboard';
 export const UserRoutes: Routes = [
   { 
     path: 'dashboard', 
-    component: UserDashboard
+    component: UserDashboard,
+    title: 'User Dashboard'
   },
   { 
     path: 'tasks', 

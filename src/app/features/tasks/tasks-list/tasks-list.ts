@@ -72,7 +72,10 @@ export class TasksList implements OnInit {
     if (!dateValue) return 'N/A';
     const date = new Date(dateValue);
     if (Number.isNaN(date.getTime())) return 'N/A';
-    return date.toISOString().slice(0, 10);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   getStatusBadgeClass(status: Task['status']): string {

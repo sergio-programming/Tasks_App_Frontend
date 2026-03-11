@@ -6,7 +6,8 @@ import { AdminDashboard } from './admin-dashboard/admin-dashboard';
 export const AdminRoutes: Routes = [
   { 
     path: 'dashboard', 
-    component: AdminDashboard 
+    component: AdminDashboard,
+    title: 'Admin Dashboard'
   },
   { 
     path: 'user-management', 
