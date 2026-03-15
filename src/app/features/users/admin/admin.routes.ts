@@ -7,7 +7,7 @@ export const AdminRoutes: Routes = [
   { 
     path: 'dashboard', 
     component: AdminDashboard,
-    title: 'Admin Dashboard'
+    title: 'Admin Dashboardx'
   },
   { 
     path: 'user-management', 

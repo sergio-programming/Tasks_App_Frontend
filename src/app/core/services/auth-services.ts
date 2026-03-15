@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { SessionUser, UserRegister } from '../../features/users/user.model';
 import { LoginPaylaod, LoginResponse, AuthSession, SignupResponse } from '../../features/auth/auth.model';
-import { firstValueFrom, Observable } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { LocalStorageServices } from './local-storage-services';
 
 const AUTH_STORAGE_KEY = 'tasks-app.auth';

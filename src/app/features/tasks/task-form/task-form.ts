@@ -10,7 +10,7 @@ import { AuthServices } from '../../../core/services/auth-services';
   selector: 'app-task-form',
   imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './task-form.html',
-  styleUrl: './task-form.css',
+  styleUrl: './task-form.css',  
 })
 export class TaskForm implements OnInit {
 
